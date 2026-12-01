@@ -1,21 +1,22 @@
-CREATE TABLE Authors (
-Author_ID SERIAL PRIMARY KEY, 
-Last_Name VARCHAR(50) NOT NULL,
-First_Name VARCHAR(50) NOT NULL,
-Middle_Name VARCHAR(50), 
-Birth_Date DATE NOT NULL,
-Nationality VARCHAR(50),
-Activity_Type TEXT NOT NULL
+CREATE TABLE Post_Offices (
+office_id SERIAL PRIMARY KEY, 
+address VARCHAR(255) NOT NULL,
+city VARCHAR(100) NOT NULL,
+district VARCHAR(100) NOT NULL,
+zip_code VARCHAR(6) NOT NULL,
+phone VARCHAR(20)
 );
 
 
-CREATE TABLE Books (
-Book_ID SERIAL PRIMARY KEY,
-Author_ID INT NOT NULL,
-Title VARCHAR(150) NOT NULL,
-Publish_Year INT NOT NULL,
-Pages INT NOT NULL,
-Publisher VARCHAR(100),
-
-FOREIGN KEY (Author_ID) REFERENCES Authors(Author_ID)
+CREATE TABLE Work_Schedules (
+office_id INT NOT NULL,
+department_code INT NOT NULL,
+day_of_week VARCHAR(15) NOT NULL,
+start_time TIME NOT NULL,
+end_time TIME NOT NULL,
+break_start TIME,
+break_end TIME,
+PRIMARY KEY (office_id, department_code), 
+FOREIGN KEY (office_id) REFERENCES Post_Offices(office_id)
 ON UPDATE CASCADE ON DELETE CASCADE
+);
