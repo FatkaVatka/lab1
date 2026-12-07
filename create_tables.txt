@@ -16,7 +16,7 @@ start_time TIME NOT NULL,
 end_time TIME NOT NULL,
 break_start TIME,
 break_end TIME,
-PRIMARY KEY (office_id, department_code), 
+PRIMARY KEY (office_id, department_code, day_of_week),
 FOREIGN KEY (office_id) REFERENCES Post_Offices(office_id)
 ON UPDATE CASCADE ON DELETE CASCADE
 );
